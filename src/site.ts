@@ -10,7 +10,7 @@ export const SITE = {
     twist: 'but oftentimes better than a master of one.',
     source: 'Proverb',
   },
-  email: 'dasarjuna@proton.me',
+  email: 'hello@arjunadas.com',
   socials: <{ label: string; icon: 'linkedin' | 'github'; href: string }[]>[
     { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/thearjuna/' },
     { label: 'GitHub', icon: 'github', href: 'https://github.com/rjunadas' },
