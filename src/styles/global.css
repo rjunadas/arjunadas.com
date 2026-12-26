@@ -1,0 +1,456 @@
+/* Colours are light-dark(light, dark). Light is the default; the toggle sets
+   data-theme="dark" on <html> for visitors who want dark mode. */
+:root {
+  /* Light is warm paper and clay; dark is cool slate. */
+  --bg: light-dark(#f6f0e4, #0d0f12);
+  --fg: light-dark(#1f1a14, #e8eaee);
+  --muted: light-dark(#6b5f50, #8d94a0);
+  --line: light-dark(#e2d7c3, #22262d);
+  --surface: light-dark(#eee5d4, #14171c);
+  --accent: light-dark(#a24e28, #3ddc97);
+  --eng: light-dark(#3a5ca3, #6ea8ff);
+  --dev: light-dark(#3c6c41, #3ddc97);
+  --sec: light-dark(#ab3036, #ff6b6b);
+  --radius: 10px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+  --font-serif: Cochin, var(--font-caslon), Georgia, serif;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6.6vw, 4.5rem);
+  line-height: 1.05;
+  margin: 0;
+}
+
+/* Headings and titles in Cochin. The cap-height adjust keeps the Caslon
+   fallback at the same visual size as Cochin. */
+h1,
+.prose h2,
+.prose h3,
+.serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: 0;
+  font-size-adjust: cap-height 0.654;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.container {
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.narrow {
+  max-width: 44rem;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  margin: 0 0 1rem;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.section-title a {
+  text-decoration: none;
+}
+
+.page-header {
+  padding-block: clamp(3rem, 8vw, 5.5rem) clamp(2rem, 4vw, 3rem);
+}
+
+.page-header p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 1.125rem;
+  margin: 1rem 0 0;
+  max-width: 38rem;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--fg);
+  color: var(--bg);
+  z-index: 10;
+}
+
+/* Header */
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+}
+
+.site-header a {
+  text-decoration: none;
+}
+
+.wordmark {
+  font-weight: 600;
+}
+
+.prompt {
+  color: var(--accent);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 1.75rem);
+}
+
+.site-header nav {
+  display: flex;
+  gap: clamp(1rem, 3vw, 1.75rem);
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--fg);
+  border-color: var(--fg);
+}
+
+@media (max-width: 420px) {
+  .site-header {
+    font-size: 0.8125rem;
+  }
+  .header-right,
+  .site-header nav {
+    gap: 0.65rem;
+  }
+  .theme-toggle {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+/* Show the sun in dark mode (switch to light) and the moon in light mode. */
+.theme-toggle .icon-sun,
+:root[data-theme='dark'] .theme-toggle .icon-moon {
+  display: none;
+}
+
+:root[data-theme='dark'] .theme-toggle .icon-sun {
+  display: grid;
+}
+
+
+.site-header nav a {
+  color: var(--muted);
+}
+
+.site-header nav a:hover,
+.site-header nav a[aria-current='page'] {
+  color: var(--fg);
+}
+
+.site-header nav a[aria-current='page']::before {
+  content: '/';
+  color: var(--accent);
+}
+
+/* Footer */
+
+.site-footer {
+  margin-top: clamp(5rem, 10vw, 8rem);
+  padding-bottom: 3rem;
+}
+
+.site-footer::before {
+  content: '';
+  display: block;
+  margin-bottom: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footer-contact p {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.contact-icons {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.contact-icons li {
+  position: relative;
+}
+
+.contact-icons a,
+.contact-icons button {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+
+.contact-icons button {
+  padding: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.contact-icons a:hover,
+.contact-icons button:hover,
+.contact-icons [data-copied] button {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.copy-email .icon-default,
+.copy-email .icon-done {
+  display: grid;
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.15s,
+    transform 0.15s;
+}
+
+.copy-email .icon-done,
+[data-copied] .copy-email .icon-default {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+[data-copied] .copy-email .icon-done {
+  opacity: 1;
+  transform: none;
+}
+
+.copy-toast {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  background: var(--fg);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity 0.15s,
+    transform 0.15s;
+}
+
+[data-copied] .copy-toast {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-email .icon-default,
+  .copy-email .icon-done,
+  .copy-toast {
+    transition: none;
+  }
+}
+
+.fine {
+  margin: 2rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+/* Long-form content */
+
+.prose {
+  font-size: 1.0625rem;
+}
+
+.prose > * + * {
+  margin-top: 1.25em;
+}
+
+.prose h2 {
+  font-size: 1.875rem;
+  margin: 2.5rem 0 0;
+}
+
+.prose h3 {
+  font-size: 1.4rem;
+  margin: 2rem 0 0;
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  margin-bottom: 0;
+}
+
+.prose li + li {
+  margin-top: 0.35em;
+}
+
+.prose blockquote {
+  margin-inline: 0;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--accent);
+  color: var(--muted);
+}
+
+.prose img {
+  border-radius: var(--radius);
+}
+
+.prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.prose pre {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  overflow-x: auto;
+}
+
+.prose pre code {
+  font-family: inherit;
+}
+
+.prose pre.astro-code {
+  background-color: var(--surface) !important;
+}
+
+.astro-code,
+.astro-code span {
+  color: light-dark(var(--shiki-light), var(--shiki-dark));
+}

@@ -1,0 +1,113 @@
+---
+// The Sec / Dev / Eng diagram used on the home page.
+---
+
+<figure class="venn" aria-label="Venn diagram: Security, Development and Engineering overlap in the middle, where I am">
+  <svg viewBox="0 0 400 390" role="img" aria-hidden="true">
+    <g class="circles">
+      <circle class="sec" cx="200" cy="146" r="108"></circle>
+      <circle class="dev" cx="146" cy="240" r="108"></circle>
+      <circle class="eng" cx="254" cy="240" r="108"></circle>
+    </g>
+    <g class="labels">
+      <text x="200" y="92" class="sec-label" text-anchor="middle">sec</text>
+      <text x="94" y="286" class="dev-label">dev</text>
+      <text x="306" y="286" class="eng-label" text-anchor="end">eng</text>
+    </g>
+    <circle class="core-ring" cx="200" cy="196" r="12"></circle>
+    <circle class="core" cx="200" cy="196" r="5"></circle>
+    <text x="200" y="228" class="core-label" text-anchor="middle">me</text>
+  </svg>
+</figure>
+
+<style>
+  .venn {
+    margin: 0;
+    width: 100%;
+    max-width: min(26rem, 80vw);
+    margin-inline: auto;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  circle {
+    stroke-width: 1.5;
+    fill-opacity: 0.12;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: grow 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .sec {
+    fill: var(--sec);
+    stroke: var(--sec);
+  }
+  .dev {
+    fill: var(--dev);
+    stroke: var(--dev);
+    animation-delay: 0.12s;
+  }
+  .eng {
+    fill: var(--eng);
+    stroke: var(--eng);
+    animation-delay: 0.24s;
+  }
+  text {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    letter-spacing: 0.04em;
+  }
+  .eng-label {
+    fill: var(--eng);
+  }
+  .dev-label {
+    fill: var(--dev);
+  }
+  .sec-label {
+    fill: var(--sec);
+  }
+  .core {
+    fill: var(--fg);
+    fill-opacity: 1;
+    stroke: none;
+    animation-delay: 0.5s;
+  }
+  .core-ring {
+    fill: none;
+    stroke: var(--fg);
+    stroke-width: 1;
+    animation: pulse 2.6s ease-out 1s infinite;
+  }
+  .core-label {
+    fill: var(--fg);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  @keyframes grow {
+    from {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+  }
+  @keyframes pulse {
+    0% {
+      opacity: 0.8;
+      transform: scale(0.6);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(2.2);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    circle {
+      animation: none;
+    }
+    .core-ring {
+      display: none;
+    }
+  }
+</style>
