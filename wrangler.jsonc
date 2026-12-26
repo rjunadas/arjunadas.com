@@ -1,0 +1,12 @@
+// Cloudflare Workers config. The site is fully static: Cloudflare serves the
+// built files in dist/ and no Worker code runs, so requests are free.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "arjunadas-com",
+  "compatibility_date": "2026-12-26",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "arjunadas.com", "custom_domain": true }]
+}
