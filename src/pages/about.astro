@@ -1,0 +1,225 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, EXPERIENCE, EDUCATION, CERTIFICATIONS, SKILLS } from '../site';
+
+const linkedin = SITE.socials.find((s) => s.label === 'LinkedIn');
+const skillColour = ['var(--eng)', 'var(--dev)', 'var(--sec)'];
+---
+
+<Base title="About" description={`About ${SITE.name}: experience, certifications and skills.`}>
+  <div class="narrow">
+    <header class="page-header">
+      <p class="eyebrow">$ cat about.md</p>
+      <h1>About</h1>
+    </header>
+
+    <div class="prose intro">
+      <p>
+        I'm a Systems Engineer at Amazon Web Services. Before that I was at Fujitsu, starting as a
+        Security Solutions Architect Trainee and moving on to become a SIEM Engineer.
+      </p>
+      <p>
+        My team has System Development Engineers and our org has Security Engineers, and I like to
+        work across all three, so I call myself a <strong>SecDevEng</strong>. Over the next year
+        I'm deliberately building on that: more certifications, more code, and writing about what I
+        learn along the way.
+      </p>
+      <p>
+        I got into tech after watching HBO's <em>Silicon Valley</em>, which led me to study
+        Computer Science with Artificial Intelligence at Brunel University.
+      </p>
+    </div>
+
+    <section aria-labelledby="exp">
+      <h2 class="section-title" id="exp">// experience</h2>
+      <ol class="timeline">
+        {
+          EXPERIENCE.map((job) => (
+            <li>
+              <h3>{job.company}</h3>
+              <ul class="roles">
+                {job.roles.map((role) => (
+                  <li>
+                    <span>{role.title}</span>
+                    <span class="period">{role.period}</span>
+                  </li>
+                ))}
+              </ul>
+              <p class="muted">{job.summary}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section aria-labelledby="edu">
+      <h2 class="section-title" id="edu">// education</h2>
+      <ol class="timeline">
+        {
+          EDUCATION.map((item) => (
+            <li>
+              <h3>{item.school}</h3>
+              <ul class="roles">
+                <li>
+                  <span>{item.course}</span>
+                  <span class="period">{item.period}</span>
+                </li>
+              </ul>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section aria-labelledby="certs">
+      <h2 class="section-title" id="certs">// certifications</h2>
+      <ul class="certs">
+        {
+          CERTIFICATIONS.map((cert) => (
+            <li class={cert.status}>
+              <span class="status">{cert.status === 'earned' ? '[✓]' : '[ ]'}</span>
+              <span>{cert.name}</span>
+              {cert.status === 'in-progress' && <span class="muted">in progress</span>}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="skills">
+      <h2 class="section-title" id="skills">// skills</h2>
+      <div class="skills">
+        {
+          SKILLS.map((group, i) => (
+            <div style={`--c: ${skillColour[i % skillColour.length]}`}>
+              <h3>{group.area}</h3>
+              <ul>
+                {group.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section aria-labelledby="contact" class="contact">
+      <h2 class="section-title" id="contact">// contact</h2>
+      <p>
+        The best way to reach me is by <a href={`mailto:${SITE.email}`}>email</a>
+        {linkedin && <> or on <a href={linkedin.href} rel="noopener" target="_blank">LinkedIn</a></>}.
+        My CV is available on request.
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  section {
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+  }
+  .intro p:first-child {
+    margin-top: 0;
+    font-size: 1.25rem;
+  }
+  h3 {
+    font-size: 1.0625rem;
+    margin: 0;
+  }
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .timeline > li {
+    position: relative;
+    padding: 0 0 2rem 1.5rem;
+    border-left: 1px solid var(--line);
+  }
+  .timeline > li:last-child {
+    padding-bottom: 0;
+  }
+  .timeline > li::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 0.45em;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1.5px solid var(--accent);
+  }
+  .roles {
+    list-style: none;
+    margin: 0.35rem 0 0;
+    padding: 0;
+  }
+  .roles li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1rem;
+  }
+  .period {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .timeline p {
+    margin: 0.5rem 0 0;
+    font-size: 0.9375rem;
+  }
+  .certs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+  }
+  .certs li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-block: 0.4rem;
+  }
+  .certs .earned .status {
+    color: var(--accent);
+  }
+  .certs .in-progress .status {
+    color: var(--muted);
+  }
+  .skills {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 640px) {
+    .skills {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .skills > div {
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--c);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .skills h3 {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--c);
+  }
+  .skills ul {
+    list-style: none;
+    margin: 0.6rem 0 0;
+    padding: 0;
+    font-size: 0.9375rem;
+  }
+  .contact p {
+    margin: 0;
+  }
+</style>

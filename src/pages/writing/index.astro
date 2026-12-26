@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getWriting } from '../../lib';
+
+const writing = await getWriting();
+---
+
+<Base title="Writing" description="Longer posts on tech, security, careers and current affairs.">
+  <header class="page-header">
+    <p class="eyebrow">$ ls ~/writing</p>
+    <h1>Writing</h1>
+    <p>Longer posts on tech, security, careers and what's happening in the industry.</p>
+  </header>
+  <PostList entries={writing} base="/writing" />
+</Base>

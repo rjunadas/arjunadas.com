@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Note from '../../components/Note.astro';
+import { getNotes } from '../../lib';
+
+export async function getStaticPaths() {
+  const notes = await getNotes();
+  return notes.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+---
+
+<Base title={entry.data.title} type="article">
+  <div class="narrow">
+    <p class="back eyebrow"><a href="/notes/">← All notes</a></p>
+    <Note entry={entry} />
+  </div>
+</Base>
+
+<style>
+  .back {
+    padding-top: clamp(2.5rem, 6vw, 4rem);
+  }
+  .back a {
+    text-decoration: none;
+  }
+</style>

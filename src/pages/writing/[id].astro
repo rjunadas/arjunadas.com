@@ -1,0 +1,53 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Tags from '../../components/Tags.astro';
+import { formatDate, getWriting, isoDate } from '../../lib';
+
+export async function getStaticPaths() {
+  const writing = await getWriting();
+  return writing.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { title, description, date, updated, tags } = entry.data;
+const { Content } = await render(entry);
+const minutes = Math.max(1, Math.round((entry.body ?? '').split(/\s+/).length / 220));
+---
+
+<Base title={title} description={description} type="article">
+  <article class="narrow">
+    <header class="page-header">
+      <p class="eyebrow">
+        <time datetime={isoDate(date)}>{formatDate(date)}</time> · {minutes} min read
+        {updated && <> · updated <time datetime={isoDate(updated)}>{formatDate(updated)}</time></>}
+      </p>
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    <footer class="post-footer">
+      <Tags tags={tags} />
+      <a href="/writing/">← All writing</a>
+    </footer>
+  </article>
+</Base>
+
+<style>
+  .post-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+  .post-footer a {
+    text-decoration: none;
+  }
+</style>
