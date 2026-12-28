@@ -28,7 +28,7 @@ export const NOW: { label: string; text: string; list?: { name: string; done?: b
   { label: 'Working', text: 'Systems Engineer at Amazon Web Services' },
   {
     label: 'Learning',
-    text: "Python and Rust, in tandem. Python is where I iterate. When something CPU-bound turns up in the profiler, I port that path to Rust and benchmark the two side by side. I've mostly stopped writing code by hand: the model writes the first draft, and my job is to specify the problem tightly enough that it gets it right, then review the output the way I'd review a colleague's CR.",
+    text: "Python and Rust. I'll be honest: I don't love writing code, but I love prompting, and the model writes most of my first drafts now. You can't review what you don't understand, though, so I'm learning the foundations properly. I build things in Python first, then rewrite the slow parts in Rust to see how much faster they run. The aim is to review AI output the way I'd review a colleague's CR.",
   },
   {
     label: 'Certs for 2027',
