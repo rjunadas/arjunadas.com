@@ -41,7 +41,18 @@ const notes = (await getNotes()).slice(0, 3);
         NOW.map((item) => (
           <div>
             <dt>{item.label}</dt>
-            <dd>{item.text}</dd>
+            <dd>
+              {item.text}
+              {item.list && (
+                <ul class="checklist">
+                  {item.list.map((entry) => (
+                    <li class:list={{ done: entry.done }}>
+                      <span aria-hidden="true">{entry.done ? '[✓]' : '[ ]'}</span> {entry.name}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </dd>
           </div>
         ))
       }
@@ -208,7 +219,8 @@ const notes = (await getNotes()).slice(0, 3);
   }
   @media (min-width: 760px) {
     .now dl {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem 3rem;
     }
   }
   .now dt {
@@ -221,6 +233,22 @@ const notes = (await getNotes()).slice(0, 3);
   }
   .now dd {
     margin: 0.25rem 0 0;
+  }
+  .checklist {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+  }
+  .checklist li {
+    display: flex;
+    gap: 1ch;
+  }
+  .checklist span {
+    flex: none;
+    color: var(--muted);
+  }
+  .checklist .done span {
+    color: var(--dev);
   }
 
   .feeds {
