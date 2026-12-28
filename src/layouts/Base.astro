@@ -15,9 +15,9 @@ const pageTitle = title ? `${title} — ${SITE.name}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
 const nav = [
+  { href: '/about/', label: 'about' },
   { href: '/writing/', label: 'writing' },
   { href: '/notes/', label: 'notes' },
-  { href: '/about/', label: 'about' },
 ];
 ---
 
