@@ -13,6 +13,16 @@ const notes = await getNotes();
       <h1>Notes</h1>
       <p>Short takes on tech news, current affairs and things I've learned along the way.</p>
     </header>
+    {notes.length === 0 && <p class="empty">Nothing here yet. The first notes are on the way.</p>}
     {notes.map((entry) => <Note entry={entry} permalink />)}
   </div>
 </Base>
+
+<style>
+  .empty {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+</style>

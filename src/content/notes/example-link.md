@@ -1,6 +1,7 @@
 ---
 title: Example note about a news story
 date: 2026-12-22
+draft: true
 link: https://example.com
 tags: [news]
 ---

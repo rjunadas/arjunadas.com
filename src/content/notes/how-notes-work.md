@@ -1,6 +1,7 @@
 ---
 title: Notes are short takes
 date: 2026-12-24
+draft: true
 tags: [meta]
 ---
 

@@ -22,8 +22,8 @@ const notes = (await getNotes()).slice(0, 3);
         <figcaption class="serif">— {SITE.quote.source}</figcaption>
       </figure>
       <div class="actions">
-        <a class="button primary" href="/writing/">Read my writing</a>
-        <a class="button" href="/about/">About me</a>
+        {writing.length > 0 && <a class="button primary" href="/writing/">Read my writing</a>}
+        <a class:list={['button', { primary: writing.length === 0 }]} href="/about/">About me</a>
       </div>
     </div>
     <div class="hero-art">
@@ -59,22 +59,24 @@ const notes = (await getNotes()).slice(0, 3);
     </dl>
   </section>
 
-  <div class="feeds">
-    <section aria-labelledby="writing-title">
-      <h2 class="section-title" id="writing-title">
-        <span>// latest writing</span>
-        <a href="/writing/">all →</a>
-      </h2>
-      <PostList entries={writing} base="/writing" />
-    </section>
-    <section aria-labelledby="notes-title">
-      <h2 class="section-title" id="notes-title">
-        <span>// recent notes</span>
-        <a href="/notes/">all →</a>
-      </h2>
-      <PostList entries={notes} base="/notes" />
-    </section>
-  </div>
+  {(writing.length > 0 || notes.length > 0) && (
+    <div class="feeds">
+      <section aria-labelledby="writing-title">
+        <h2 class="section-title" id="writing-title">
+          <span>// latest writing</span>
+          <a href="/writing/">all →</a>
+        </h2>
+        <PostList entries={writing} base="/writing" />
+      </section>
+      <section aria-labelledby="notes-title">
+        <h2 class="section-title" id="notes-title">
+          <span>// recent notes</span>
+          <a href="/notes/">all →</a>
+        </h2>
+        <PostList entries={notes} base="/notes" />
+      </section>
+    </div>
+  )}
 </Base>
 
 <style>

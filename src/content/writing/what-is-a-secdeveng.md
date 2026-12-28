@@ -2,6 +2,7 @@
 title: What is a SecDevEng?
 description: A made-up job title I keep throwing around my team, and why it describes how I like to work.
 date: 2026-12-24
+draft: true
 tags: [career, security]
 ---
 

@@ -11,6 +11,7 @@ interface Props {
 const { entries, base, showDescription = true } = Astro.props;
 ---
 
+{entries.length === 0 && <p class="empty">Nothing here yet. The first posts are being written.</p>}
 <ul class="post-list">
   {
     entries.map((entry) => (
@@ -28,6 +29,12 @@ const { entries, base, showDescription = true } = Astro.props;
 </ul>
 
 <style>
+  .empty {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
   .post-list {
     list-style: none;
     margin: 0;

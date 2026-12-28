@@ -2,6 +2,7 @@
 title: How HBO's Silicon Valley got me into tech
 description: The TV show that made me want to study Computer Science.
 date: 2026-12-20
+draft: true
 tags: [career, personal]
 ---
 
