@@ -1,6 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { SITE, EXPERIENCE, EDUCATION, CERTIFICATIONS, SKILLS } from '../site';
+import { SITE, EXPERIENCE, EDUCATION, CERTIFICATIONS, SKILLS, INTERESTS } from '../site';
 
 const linkedin = SITE.socials.find((s) => s.label === 'LinkedIn');
 const skillColour = ['var(--eng)', 'var(--dev)', 'var(--sec)'];
@@ -19,10 +20,14 @@ const skillColour = ['var(--eng)', 'var(--dev)', 'var(--sec)'];
         Security Solutions Architect Trainee and moving on to become a SIEM Engineer.
       </p>
       <p>
-        My team has System Development Engineers and our org has Security Engineers, and I like to
-        work across all three, so I call myself a <strong>SecDevEng</strong>. Over the next year
-        I'm deliberately building on that: more certifications, more code, and writing about what I
-        learn along the way.
+        <strong>SecDevEng</strong> isn't a title you'll find on any org chart. I made it up, and
+        it's what I tell people I am: a bit of systems, a bit of development, a bit of security.
+      </p>
+      <p>
+        I'm probably the least technical person on my team, and I've made my peace with that.
+        Engineers are brilliant at solving problems and not always brilliant at talking about them.
+        That's my edge. I can ease a conversation better than most of my peers, and the work moves
+        faster because of it.
       </p>
       <p>
         I got into tech after watching HBO's <em>Silicon Valley</em>, which led me to study
@@ -40,12 +45,14 @@ const skillColour = ['var(--eng)', 'var(--dev)', 'var(--sec)'];
               <ul class="roles">
                 {job.roles.map((role) => (
                   <li>
-                    <span>{role.title}</span>
-                    <span class="period">{role.period}</span>
+                    <div class="role">
+                      <span>{role.title}</span>
+                      <span class="period">{role.period}</span>
+                    </div>
+                    <p class="muted">{role.summary}</p>
                   </li>
                 ))}
               </ul>
-              <p class="muted">{job.summary}</p>
             </li>
           ))
         }
@@ -61,8 +68,10 @@ const skillColour = ['var(--eng)', 'var(--dev)', 'var(--sec)'];
               <h3>{item.school}</h3>
               <ul class="roles">
                 <li>
-                  <span>{item.course}</span>
-                  <span class="period">{item.period}</span>
+                  <div class="role">
+                    <span>{item.course}</span>
+                    {item.period && <span class="period">{item.period}</span>}
+                  </div>
                 </li>
               </ul>
             </li>
@@ -75,13 +84,35 @@ const skillColour = ['var(--eng)', 'var(--dev)', 'var(--sec)'];
       <h2 class="section-title" id="certs">// certifications</h2>
       <ul class="certs">
         {
-          CERTIFICATIONS.map((cert) => (
-            <li class={cert.status}>
-              <span class="status">{cert.status === 'earned' ? '[✓]' : '[ ]'}</span>
-              <span>{cert.name}</span>
-              {cert.status === 'in-progress' && <span class="muted">in progress</span>}
-            </li>
-          ))
+          CERTIFICATIONS.map((cert) => {
+            const Tag = cert.url ? 'a' : 'div';
+            const link = cert.url ? { href: cert.url, rel: 'noopener', target: '_blank' } : {};
+            return (
+              <li>
+                <Tag class="cert" {...link}>
+                  {cert.badge ? (
+                    <Image src={cert.badge} alt="" width={64} height={64} densities={[1, 2]} class="badge" />
+                  ) : (
+                    <svg class="badge fallback" viewBox="0 0 64 64" aria-hidden="true">
+                      <path d="M32 2 58 17v30L32 62 6 47V17Z" />
+                      <path class="shield" d="M32 20 42 24v8c0 6-4.2 10.6-10 12-5.8-1.4-10-6-10-12v-8Z" />
+                      <path class="tick" d="m27.5 32 3.2 3.2 6-6.2" />
+                    </svg>
+                  )}
+                  <div>
+                    <span class="cert-name">
+                      {cert.name}
+                      {cert.url && <span class="arrow" aria-hidden="true"> ↗</span>}
+                    </span>
+                    <span class="issuer">
+                      {cert.issuer}
+                      {cert.year && ` · ${cert.year}`}
+                    </span>
+                  </div>
+                </Tag>
+              </li>
+            );
+          })
         }
       </ul>
     </section>
@@ -102,6 +133,13 @@ const skillColour = ['var(--eng)', 'var(--dev)', 'var(--sec)'];
           ))
         }
       </div>
+    </section>
+
+    <section aria-labelledby="interests">
+      <h2 class="section-title" id="interests">// off the clock</h2>
+      <ul class="points">
+        {INTERESTS.map((item) => <li>{item}</li>)}
+      </ul>
     </section>
 
     <section aria-labelledby="contact" class="contact">
@@ -156,7 +194,10 @@ const skillColour = ['var(--eng)', 'var(--dev)', 'var(--sec)'];
     margin: 0.35rem 0 0;
     padding: 0;
   }
-  .roles li {
+  .roles > li + li {
+    margin-top: 1rem;
+  }
+  .role {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -172,23 +213,68 @@ const skillColour = ['var(--eng)', 'var(--dev)', 'var(--sec)'];
     margin: 0.5rem 0 0;
     font-size: 0.9375rem;
   }
+  .points {
+    margin: 0.6rem 0 0;
+    padding-left: 1.1rem;
+    font-size: 0.9375rem;
+  }
+  .points li + li {
+    margin-top: 0.35rem;
+  }
+  .points li::marker {
+    color: var(--accent);
+  }
   .certs {
+    display: grid;
+    gap: 0.75rem;
     list-style: none;
     margin: 0;
     padding: 0;
-    font-family: var(--font-mono);
-    font-size: 0.9375rem;
   }
-  .certs li {
+  .cert {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    padding-block: 0.4rem;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
   }
-  .certs .earned .status {
+  a.cert:hover .cert-name {
     color: var(--accent);
   }
-  .certs .in-progress .status {
+  .arrow {
+    color: var(--muted);
+    font-size: 0.875em;
+  }
+  .badge {
+    flex: none;
+    width: 4rem;
+    height: 4rem;
+  }
+  .fallback path {
+    fill: var(--surface);
+    stroke: var(--line);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+  .fallback .shield {
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1.75;
+  }
+  .fallback .tick {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .cert-name {
+    display: block;
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+  .issuer {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
     color: var(--muted);
   }
   .skills {
